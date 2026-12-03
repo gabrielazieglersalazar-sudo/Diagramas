@@ -51,24 +51,9 @@ except FileNotFoundError:
 
 st.markdown("---")
 
-# --- SECCIÓN 2: DBP DE SERVICIOS ---
-st.subheader("2. Diagrama de Bloques de los Servicios")
-# Cambia este nombre por el nombre exacto de tu archivo PDF
-archivo_servicios = "Diagramas - Palencia,Paternina,Ziegler-DBS.drawio.pdf" 
-
-mostrar_pdf(archivo_servicios)
-
-try:
-    with open(archivo_servicios, "rb") as f:
-        st.download_button(label="📥 Descargar DBP de Servicios (Opcional)", data=f, file_name=archivo_servicios, mime="application/pdf", key="btn_servicios")
-except FileNotFoundError:
-    pass
-
-st.markdown("---")
-
-# --- SECCIÓN 3: Simbología ---
-st.subheader("3. Hoja de Simbología")
-archivo_simb = "HojaDeSimbologia.drawio.pdf"
+# --- SECCIÓN 2: Simbología ---
+st.subheader("2. Hoja de Simbología")
+archivo_simb = "Diagramas - Palencia,Paternina,Ziegler-Simbologia.drawio.pdf"
 
 mostrar_pdf(archivo_simb)
 
@@ -80,9 +65,9 @@ except FileNotFoundError:
 
 st.markdown("---")
 
-# --- SECCIÓN 4: DFP ---
-st.subheader("4. Diagramas de Flujo de Procesos (DFP)")
-archivo_dfp = "DFP FINAL.pdf"
+# --- SECCIÓN 3: DFP ---
+st.subheader("3. Diagramas de Flujo de Procesos (DFP)")
+archivo_dfp = "Diagramas - Palencia,Paternina,Ziegler-DFP.drawio.pdf"
 
 mostrar_pdf(archivo_dfp)
 
@@ -92,6 +77,20 @@ try:
 except FileNotFoundError:
     pass
 
+st.markdown("---")
+
+# --- SECCIÓN 4: DTI ---
+st.subheader("4. Diagramas de Tuberías e Instrumentación (DTI)")
+# Cambia este nombre por el nombre exacto de tu archivo PDF de DTI
+archivo_dti = "DTI - Rio Caribe.drawio.pdf"
+
+mostrar_pdf(archivo_dti)
+
+try:
+    with open(archivo_dti, "rb") as f:
+        st.download_button(label="📥 Descargar DTI (Opcional)", data=f, file_name=archivo_dti, mime="application/pdf", key="btn_dti")
+except FileNotFoundError:
+    pass
 
 # --- CIERRE Y AGRADECIMIENTO ---
 st.markdown("---")
@@ -102,7 +101,6 @@ espacio_izq, col_foto, espacio_der = st.columns([1, 2, 1])
 
 with col_foto:
     try:
-        # Aquí cambiamos la palabra por use_container_width
         st.image("nosotras.png", use_container_width=True)
     except FileNotFoundError:
         st.warning("Foto de cierre no encontrada")
